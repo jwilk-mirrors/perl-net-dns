@@ -841,18 +841,18 @@ sub dump {				## print internal data structure
 
 {
 	use constant HASH => defined eval { require Digest::SHA };
-	use constant HRES => defined eval { use Time::HiRes qw(time) };
-	my $hash = HASH ? Digest::SHA->new(256) : undef;
+	use constant HRES => defined eval { use Time::HiRes qw(time); 1 };
 	my $mark = time();
 	my $seed = int rand(0xffff);
 
 	my $prng = sub {		## PRNG using truncated hash
 		croak 'missing prerequisite: "Digest::SHA"' unless HASH;
+		my $hash = Digest::SHA->new(256);
 		my $time = time();
-		( my $delta_t, $mark ) = ( $time - $mark, $time );
 		$hash->add($seed);
-		$hash->add($time);
-		$hash->add($delta_t);
+		no integer;
+		$hash->add( $time - $mark );			# delta_t
+		$hash->add( $mark = $time );
 		( my $random, $seed ) = unpack 'na*', $hash->digest;
 		return $random;
 	};

@@ -1,6 +1,12 @@
 $Id$                       -*-text-*-
 
 
+**** 1.59 [unreleased]
+
+Fix rt.cpan.org #183810 	
+	perl crashes with use Net::DNS and use threads
+
+
 **** 1.58 Nov 20, 2026
 
 	Implement DELEGPARAM as clone of DELEG RR.
