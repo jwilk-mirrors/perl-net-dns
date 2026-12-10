@@ -16,6 +16,7 @@ Fix rt.cpan.org #183810/#183888
 
 Fix rt.cpan.org #183247
 	Query ID predictable from a short sequence of observations
+	Credit: Xiang Li, Aichun Huang and Zheli Liu @Nankai University.
 	[CVE-2026-101340]
 
 
