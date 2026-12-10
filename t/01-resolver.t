@@ -4,7 +4,7 @@
 
 use strict;
 use warnings;
-use Test::More tests => 39;
+use Test::More tests => 40;
 use TestToolkit;
 
 BEGIN {					## off-line dry tests
@@ -101,6 +101,7 @@ exception( 'unspecified axfr() zone name',    sub { $resolver->axfr(undef) } );
 exception( 'deprecated axfr_start() method',  sub { $resolver->axfr_start('net-dns.org') } );
 exception( 'deprecated axfr_next() method',   sub { $resolver->axfr_next() } );
 exception( 'deprecated bgisready() method',   sub { $resolver->bgisready(undef) } );
+exception( 'deprecated srcaddr() method',     sub { $resolver->srcaddr(qw(0.0.0.0 ::)) } );
 
 my $deprecated = sub { $resolver->make_query_packet('example.com') };
 exception( 'deprecated make_query_packet()', $deprecated );

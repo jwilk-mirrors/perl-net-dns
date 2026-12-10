@@ -1033,6 +1033,7 @@ sub prefer_v4 {
 }
 
 sub srcaddr {
+	__PACKAGE__->_deprecate('prefer srcaddr4() srcaddr6()');    # uncoverable pod
 	my ( $self, @value ) = @_;
 	for (@value) {
 		my $hashkey = _ipv6($_) ? 'srcaddr6' : 'srcaddr4';

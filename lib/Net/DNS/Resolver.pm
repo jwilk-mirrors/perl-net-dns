@@ -460,9 +460,10 @@ The default is 4.
 Gets or sets the resolver search list.
 
 
-=head2 srcaddr
+=head2 srcaddr4, srcaddr6
 
-	$resolver->srcaddr('2001::DB8::1');
+	$resolver->srcaddr4('192.0.2.1');
+	$resolver->srcaddr6('2001::DB8::1');
 
 Sets the source address from which queries are sent.
 Convenient for forcing queries from a specific interface on a

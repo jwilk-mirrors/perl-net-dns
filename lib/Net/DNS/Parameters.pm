@@ -3,7 +3,7 @@ package Net::DNS::Parameters;
 ################################################
 ##
 ##	Domain Name System (DNS) Parameters
-##	(last updated 2026-11-09)
+##	(last updated 2026-12-07)
 ##
 ################################################
 
@@ -148,6 +148,8 @@ my @typebyname = (
 	WALLET	   => 262,					#
 	CLA	   => 263,					# draft-johnson-dns-ipn-cla-07
 	IPN	   => 264,					# draft-johnson-dns-ipn-cla-07
+	AIDISCA	   => 265,					# draft-seethiraju-dawn-dan-01
+	AIINDEX	   => 266,					# draft-seethiraju-dawn-dan-01
 	TA	   => 32768,					# http://www.watson.org/~weiler/INI1999-19.pdf
 	DLV	   => 32769,					# RFC8749 RFC4431
 	DELEG	   => 61440,					# draft-ietf-deleg-12

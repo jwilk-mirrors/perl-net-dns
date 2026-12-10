@@ -69,9 +69,8 @@ SKIP: {
 }
 
 
-foreach my $ip (qw(127.0.0.1 ::1)) {
-	is( $resolver->srcaddr($ip), $ip, "\$resolver->srcaddr($ip)" );
-}
+is( $resolver->srcaddr4($_), $_, "\$resolver->srcaddr4($_)" ) for '127.0.0.1';
+is( $resolver->srcaddr6($_), $_, "\$resolver->srcaddr6($_)" ) for '::1';
 
 
 ok( $resolver->_hints(), 'parse defaults hints RRs' );		# check private methods callable

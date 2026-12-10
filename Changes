@@ -3,7 +3,10 @@ $Id$                       -*-text-*-
 
 **** 1.59 [unreleased]
 
-Fix rt.cpan.org #183810 	
+Fix rt.cpan.org #183900
+	Resolver srcaddr documentation & print
+
+Fix rt.cpan.org #183810/#183888
 	perl crashes with use Net::DNS and use threads
 
 
